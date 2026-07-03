@@ -1,0 +1,21 @@
+---
+const business = Astro.props.business as any;
+---
+
+<section class="section bg-ink">
+  <div class="container grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+    <div class="section-heading reveal">
+      <p class="eyebrow">Horarios</p>
+      <h2>{business.copy.scheduleTitle}</h2>
+      <p>{business.copy.scheduleDescription}</p>
+    </div>
+    <div class="schedule-card reveal">
+      {business.hours.map((item: any) => (
+        <div class="schedule-row">
+          <span>{item.day}</span>
+          <strong>{item.time}</strong>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

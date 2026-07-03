@@ -1,0 +1,30 @@
+---
+const business = Astro.props.business as any;
+const buildUrl = (barber: any) =>
+  `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(`Hola, quiero agendar con ${barber.name}`)}`;
+---
+
+<section id="barberos" class="section bg-ink">
+  <div class="container">
+    <div class="section-heading reveal">
+      <p class="eyebrow">Equipo</p>
+      <h2>{business.copy.barbersTitle}</h2>
+      <p>{business.copy.barbersDescription}</p>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {business.barbers.map((barber: any) => (
+        <article class="barber-card reveal">
+          <img src={barber.photo} alt={`Foto de ${barber.name}`} loading="lazy" />
+          <div class="p-5">
+            <h3>{barber.name}</h3>
+            <p>{barber.specialty}</p>
+            <a href={buildUrl(barber)} target="_blank" rel="noreferrer" class="mt-5 inline-flex w-full justify-center rounded-full border border-bone/20 px-4 py-3 text-sm font-extrabold text-bone transition hover:border-brass hover:bg-brass hover:text-coal">
+              Agendar con este barbero
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

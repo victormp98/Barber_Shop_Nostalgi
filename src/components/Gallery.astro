@@ -1,0 +1,81 @@
+---
+const business = Astro.props.business as any;
+---
+
+<section id="galeria" class="section bg-coal">
+  <div class="container">
+    <div class="section-heading reveal">
+      <p class="eyebrow">Galería</p>
+      <h2>{business.copy.galleryTitle}</h2>
+      <p>{business.copy.galleryDescription}</p>
+    </div>
+
+    <div class="gallery-grid mt-10" aria-label="Galería de trabajos">
+      {business.gallery.map((image: any, index: number) => (
+        <button class="gallery-item reveal" data-lightbox-src={image.src} data-lightbox-alt={image.alt} aria-label={`Abrir imagen ${index + 1}`}>
+          <img src={image.src} alt={image.alt} loading="lazy" />
+          <span>Ver detalle</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Imagen de galería" aria-hidden="true" tabindex="-1" hidden inert>
+    <button class="lightbox-close" type="button" aria-label="Cerrar galería">×</button>
+    <img id="lightbox-image" src="" alt="" />
+  </div>
+</section>
+
+<script>
+  const lightbox = document.querySelector("#lightbox");
+  const lightboxImage = document.querySelector("#lightbox-image");
+  const closeButton = document.querySelector(".lightbox-close");
+  let lightboxTrigger: HTMLElement | null = null;
+
+  document.querySelectorAll("[data-lightbox-src]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!(lightbox instanceof HTMLElement) || !(lightboxImage instanceof HTMLImageElement)) return;
+      if (!(button instanceof HTMLElement)) return;
+      lightboxTrigger = button;
+      lightboxImage.src = button.dataset.lightboxSrc || "";
+      lightboxImage.alt = button.dataset.lightboxAlt || "";
+      lightbox.hidden = false;
+      lightbox.inert = false;
+      lightbox.removeAttribute("aria-hidden");
+      lightbox.classList.add("is-open");
+      document.body.classList.add("overflow-hidden");
+      if (closeButton instanceof HTMLElement) {
+        closeButton.focus();
+      } else {
+        lightbox.focus();
+      }
+    });
+  });
+
+  const closeLightbox = () => {
+    if (!(lightbox instanceof HTMLElement) || !(lightboxImage instanceof HTMLImageElement)) return;
+    if (!lightbox.classList.contains("is-open")) return;
+
+    if (lightboxTrigger instanceof HTMLElement) {
+      lightboxTrigger.focus();
+    } else if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+
+    lightbox.classList.remove("is-open");
+    lightboxImage.src = "";
+    document.body.classList.remove("overflow-hidden");
+    lightbox.inert = true;
+    lightbox.hidden = true;
+    lightbox.setAttribute("aria-hidden", "true");
+    lightboxTrigger = null;
+  };
+
+  closeButton?.addEventListener("click", closeLightbox);
+  lightbox?.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeLightbox();
+  });
+</script>

@@ -1,0 +1,29 @@
+---
+const business = Astro.props.business as any;
+---
+
+<section id="ubicacion" class="section bg-coal">
+  <div class="container grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
+    <div class="section-heading reveal">
+      <p class="eyebrow">Ubicación</p>
+      <h2>{business.copy.locationTitle}</h2>
+      <p>{business.copy.locationDescription}</p>
+      <p class="mt-3 text-bone/90">{business.address}</p>
+      <a href={business.googleMapsUrl} target="_blank" rel="noreferrer" class="btn-secondary mt-6 inline-flex">
+        Abrir en Google Maps
+      </a>
+    </div>
+    <div class="map-frame reveal">
+      {business.mapEmbedUrl ? (
+        <iframe
+          src={business.mapEmbedUrl}
+          title={`Mapa de ${business.name}`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      ) : (
+        <div class="grid h-full place-items-center p-8 text-center text-bone/70">Estamos listos para recibirte.</div>
+      )}
+    </div>
+  </div>
+</section>

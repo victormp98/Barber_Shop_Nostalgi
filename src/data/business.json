@@ -1,0 +1,115 @@
+{
+  "name": "Barbershop Nostalgic",
+  "slogan": "Cortes clásicos, barba precisa y estilo con esencia vintage.",
+  "shortDescription": "Agenda tu corte y luce impecable con atención detallada, ambiente clásico y acabado limpio.",
+  "copy": {
+    "heroEyebrow": "Barbería clásica en la ciudad",
+    "heroLead": "Agenda tu corte y luce impecable.",
+    "heroStats": [
+      { "value": "+10", "label": "Años de estilo" },
+      { "value": "5", "label": "Servicios top" },
+      { "value": "WA", "label": "Reserva directa" }
+    ],
+    "featuredService": {
+      "label": "Ritual completo",
+      "name": "Corte + barba",
+      "price": "$250",
+      "description": "Perfilado preciso, acabado limpio y el toque clásico de Nostalgic."
+    },
+    "servicesTitle": "Cortes, barba y detalles",
+    "servicesDescription": "Elige tu servicio, reserva por WhatsApp y llega directo al sillón.",
+    "galleryTitle": "Estilo que se nota",
+    "galleryDescription": "Explora algunos cortes, herramientas y detalles de nuestro trabajo.",
+    "barbersTitle": "Nuestros barberos",
+    "barbersDescription": "Manos expertas para corte clásico, barba precisa y estilos modernos.",
+    "bookingTitle": "Agenda rápido por WhatsApp",
+    "bookingDescription": "Déjanos tus datos y te llevamos directo al chat.",
+    "scheduleTitle": "Horarios de atención",
+    "scheduleDescription": "Pasa por tu corte entre semana o agenda tu lugar para el sábado.",
+    "locationTitle": "Encuéntranos",
+    "locationDescription": "Estamos listos para recibirte."
+  },
+  "whatsapp": "5215551234567",
+  "address": "Av. Central 120, Col. Centro, Ciudad de México, MX",
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Av.%20Central%20120%20Ciudad%20de%20Mexico",
+  "mapEmbedUrl": "https://www.google.com/maps?q=Av.%20Central%20120%20Ciudad%20de%20Mexico&output=embed",
+  "instagram": "https://instagram.com/barbershopnostalgic",
+  "facebook": "https://facebook.com/barbershopnostalgic",
+  "createdBy": "Tu Marca Digital",
+  "hours": [
+    { "day": "Lunes", "time": "10:00 AM - 8:00 PM" },
+    { "day": "Martes", "time": "10:00 AM - 8:00 PM" },
+    { "day": "Miércoles", "time": "10:00 AM - 8:00 PM" },
+    { "day": "Jueves", "time": "10:00 AM - 8:00 PM" },
+    { "day": "Viernes", "time": "10:00 AM - 9:00 PM" },
+    { "day": "Sábado", "time": "9:00 AM - 6:00 PM" },
+    { "day": "Domingo", "time": "Cerrado" }
+  ],
+  "services": [
+    {
+      "name": "Corte clásico",
+      "price": "$150",
+      "description": "Corte tradicional con tijera y máquina, terminado limpio con navaja."
+    },
+    {
+      "name": "Corte moderno",
+      "price": "$180",
+      "description": "Fade, texturizado o estilo urbano con acabado definido."
+    },
+    {
+      "name": "Corte + barba",
+      "price": "$250",
+      "description": "Paquete completo con perfilado de barba, toalla caliente y loción final."
+    },
+    {
+      "name": "Afeitado tradicional",
+      "price": "$140",
+      "description": "Ritual clásico con espuma, navaja y aftershave."
+    },
+    {
+      "name": "Detalle / ceja / mascarilla",
+      "price": "Desde $80",
+      "description": "Detalles finales para elevar tu look antes de salir."
+    }
+  ],
+  "promotion": {
+    "title": "Martes de promoción",
+    "description": "Corte clásico $100",
+    "note": "Disponible por tiempo limitado. Agenda por WhatsApp y asegura tu horario."
+  },
+  "barbers": [
+    {
+      "name": "Marco Reyes",
+      "specialty": "Fade clásico y corte ejecutivo",
+      "photo": "/images/barbers/marco.webp"
+    },
+    {
+      "name": "Diego Luna",
+      "specialty": "Barba, navaja y ritual tradicional",
+      "photo": "/images/barbers/diego.webp"
+    },
+    {
+      "name": "Adrián Vega",
+      "specialty": "Corte moderno y estilo urbano",
+      "photo": "/images/barbers/adrian.webp"
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/gallery/station.webp",
+      "alt": "Silla de barbería premium con iluminación cálida"
+    },
+    {
+      "src": "/images/gallery/tools.webp",
+      "alt": "Herramientas clásicas de barbería sobre barra oscura"
+    },
+    {
+      "src": "/images/gallery/finish.webp",
+      "alt": "Detalle de acabado de corte y barba"
+    },
+    {
+      "src": "/images/gallery/ritual.webp",
+      "alt": "Ritual de afeitado tradicional con toalla caliente"
+    }
+  ]
+}

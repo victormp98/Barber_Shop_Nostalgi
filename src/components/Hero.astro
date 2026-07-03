@@ -1,0 +1,78 @@
+---
+const business = Astro.props.business as any;
+const whatsappUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent("Hola, vi tu página y quiero agendar un corte.")}`;
+const featured = business.copy.featuredService;
+---
+
+<header class="hero-shell relative min-h-screen overflow-hidden bg-coal text-bone">
+  <img
+    src="/images/hero.webp"
+    alt="Interior premium de barbería clásica"
+    class="absolute inset-0 h-full w-full object-cover opacity-50"
+    loading="eager"
+  />
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_74%_24%,rgba(193,18,31,0.30),transparent_28%),radial-gradient(circle_at_60%_80%,rgba(29,78,216,0.22),transparent_30%),linear-gradient(90deg,rgba(11,11,13,0.98),rgba(11,11,13,0.84),rgba(11,11,13,0.35))]"></div>
+  <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-coal to-transparent"></div>
+  <div class="absolute left-0 top-0 h-full w-2 bg-pole opacity-95 md:w-3"></div>
+  <div class="absolute right-4 top-28 hidden h-72 w-6 rounded-full bg-pole opacity-80 shadow-glow md:block"></div>
+
+  <nav class="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8 md:py-5">
+    <a href="#" class="flex items-center gap-3">
+      <img src="/images/logo.webp" alt={`${business.name} logo`} class="h-[52px] w-[52px] rounded-full border border-brass/50 object-cover shadow-glow" />
+      <span class="max-w-[11rem] font-display text-sm font-bold uppercase leading-tight tracking-[0.22em] text-bone md:max-w-none md:text-base">{business.name}</span>
+    </a>
+    <a href="#agenda" class="hidden rounded-full border border-bone/20 bg-bone px-5 py-3 text-sm font-extrabold text-coal transition hover:bg-brass md:inline-flex">
+      Reservar
+    </a>
+  </nav>
+
+  <section class="relative z-10 mx-auto grid min-h-[calc(100vh-84px)] max-w-7xl items-center px-5 pb-14 pt-4 md:grid-cols-[1.02fr_0.98fr] md:px-8 md:pb-20">
+    <div class="max-w-3xl reveal">
+      <div class="mb-4 inline-flex items-center gap-3 rounded-full border border-brass/30 bg-black/40 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-bone/80 shadow-premium backdrop-blur">
+        <span class="h-2 w-10 rounded-full bg-pole"></span>
+        {business.copy.heroEyebrow}
+      </div>
+      <h1 class="hero-title max-w-[12ch] font-display text-[3.4rem] font-extrabold leading-[0.88] text-bone drop-shadow-2xl sm:text-6xl md:text-7xl lg:text-8xl">
+        {business.name}
+      </h1>
+      <p class="mt-5 max-w-xl text-lg font-medium leading-8 text-bone/90 md:text-xl">
+        {business.slogan}
+      </p>
+      <p class="mt-3 max-w-lg text-base font-bold uppercase tracking-[0.12em] text-brass">
+        {business.copy.heroLead}
+      </p>
+      <div class="mt-6 grid max-w-xl grid-cols-3 overflow-hidden rounded-lg border border-bone/10 bg-black/40 shadow-premium backdrop-blur">
+        {business.copy.heroStats.map((stat: any, index: number) => (
+          <div class={`hero-stat ${index === 1 ? "border-x border-bone/10" : ""}`}>
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
+        ))}
+      </div>
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+        <a href={whatsappUrl} target="_blank" rel="noreferrer" class="btn-primary btn-hero">
+          Agendar por WhatsApp
+        </a>
+        <a href="#servicios" class="btn-secondary">
+          Ver servicios
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:mt-0 reveal">
+      <div class="hero-ticket ml-auto w-full max-w-sm">
+        <div class="mb-4 flex items-center justify-between gap-4">
+          <p class="text-xs font-black uppercase tracking-[0.24em] text-brass">{featured.label}</p>
+          <span class="rounded-full bg-pole px-8 py-1"></span>
+        </div>
+        <p class="text-4xl font-black leading-none text-bone">{featured.name}</p>
+        <p class="mt-2 font-display text-5xl font-extrabold text-brass">{featured.price}</p>
+        <p class="mt-4 text-sm leading-6 text-bone/70">{featured.description}</p>
+        <a href="#agenda" class="mt-6 inline-flex w-full justify-center rounded-full bg-bone px-5 py-4 text-sm font-black uppercase tracking-[0.08em] text-coal transition hover:bg-brass">
+          Reservar ahora
+        </a>
+      </div>
+    </div>
+  </section>
+  <div class="hero-bottom-pole" aria-hidden="true"></div>
+</header>

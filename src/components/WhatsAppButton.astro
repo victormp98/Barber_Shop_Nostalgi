@@ -1,0 +1,8 @@
+---
+const business = Astro.props.business as any;
+const whatsappUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent("Hola, vi tu página y quiero agendar un corte.")}`;
+---
+
+<a href={whatsappUrl} target="_blank" rel="noreferrer" class="whatsapp-float" aria-label="Agendar por WhatsApp">
+  <span>WA</span>
+</a>

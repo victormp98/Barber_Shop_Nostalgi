@@ -1,0 +1,59 @@
+---
+const business = Astro.props.business as any;
+---
+
+<section id="agenda" class="section bg-coal">
+  <div class="container grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+    <div class="section-heading reveal">
+      <p class="eyebrow">Agenda rápida</p>
+      <h2>{business.copy.bookingTitle}</h2>
+      <p>{business.copy.bookingDescription}</p>
+    </div>
+
+    <form class="booking-form reveal" data-whatsapp={business.whatsapp}>
+      <label>
+        Nombre
+        <input name="name" type="text" placeholder="Tu nombre" required />
+      </label>
+      <label>
+        Servicio
+        <select name="service" required>
+          <option value="">Selecciona un servicio</option>
+          {business.services.map((service: any) => <option value={service.name}>{service.name}</option>)}
+        </select>
+      </label>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label>
+          Día preferido
+          <input name="day" type="text" placeholder="Ej. viernes" required />
+        </label>
+        <label>
+          Hora preferida
+          <input name="time" type="text" placeholder="Ej. 6:30 PM" required />
+        </label>
+      </div>
+      <button type="submit" class="btn-primary w-full">Enviar por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll(".booking-form").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!(form instanceof HTMLFormElement)) return;
+
+      const formData = new FormData(form);
+      const name = String(formData.get("name") || "").trim();
+      const service = String(formData.get("service") || "").trim();
+      const day = String(formData.get("day") || "").trim();
+      const time = String(formData.get("time") || "").trim();
+      const phone = form.dataset.whatsapp;
+
+      if (!name || !service || !day || !time || !phone) return;
+
+      const message = `Hola, soy ${name}. Quiero agendar ${service} el día ${day} a las ${time}.`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    });
+  });
+</script>

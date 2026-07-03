@@ -1,0 +1,23 @@
+---
+const business = Astro.props.business as any;
+const message = `Hola, quiero aprovechar la promoción: ${business.promotion.title} - ${business.promotion.description}`;
+const whatsappUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
+---
+
+<section class="section bg-ink">
+  <div class="container">
+    <div class="promo-card reveal" aria-label={`${business.promotion.title}: ${business.promotion.description}`}>
+      <div class="promo-stripe"></div>
+      <div>
+        <p class="promo-kicker">{business.promotion.title}</p>
+        <h2>{business.promotion.description}</h2>
+        <p>{business.promotion.note}</p>
+      </div>
+      <div class="promo-seal">
+        <span>Solo</span>
+        <strong>martes</strong>
+      </div>
+      <a href={whatsappUrl} target="_blank" rel="noreferrer" class="btn-primary whitespace-nowrap">Tomar promo</a>
+    </div>
+  </div>
+</section>

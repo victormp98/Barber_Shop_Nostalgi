@@ -1,0 +1,32 @@
+---
+const business = Astro.props.business as any;
+const buildUrl = (service: any) =>
+  `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(`Hola, quiero agendar el servicio: ${service.name}`)}`;
+---
+
+<section id="servicios" class="section bg-coal">
+  <div class="container">
+    <div class="section-heading reveal">
+      <p class="eyebrow">Menú de servicios</p>
+      <h2>{business.copy.servicesTitle}</h2>
+      <p>{business.copy.servicesDescription}</p>
+    </div>
+
+    <div class="services-grid mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+      {business.services.map((service: any, index: number) => (
+        <article class="service-card reveal">
+          <div class="flex items-center justify-between">
+            <span class="service-number">{String(index + 1).padStart(2, "0")}</span>
+            <span class="h-2 w-20 rounded-full bg-pole"></span>
+          </div>
+          <h3>{service.name}</h3>
+          <p class="price">{service.price}</p>
+          <p class="description">{service.description}</p>
+          <a href={buildUrl(service)} target="_blank" rel="noreferrer" class="service-button mt-auto">
+            Agendar este servicio
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

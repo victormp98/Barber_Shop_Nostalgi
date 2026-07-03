@@ -1,0 +1,17 @@
+---
+const business = Astro.props.business as any;
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-black px-5 py-10 text-bone md:px-8">
+  <div class="mx-auto flex max-w-7xl flex-col gap-6 border-t border-bone/10 pt-8 md:flex-row md:items-center md:justify-between">
+    <div>
+      <p class="font-display text-xl font-bold">{business.name}</p>
+      <p class="mt-2 text-sm text-bone/60">© {year} Derechos reservados. Página creada por {business.createdBy}.</p>
+    </div>
+    <div class="flex gap-3">
+      <a href={business.instagram} target="_blank" rel="noreferrer" class="social-link">Instagram</a>
+      <a href={business.facebook} target="_blank" rel="noreferrer" class="social-link">Facebook</a>
+    </div>
+  </div>
+</footer>
